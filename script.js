@@ -17,14 +17,34 @@
     F: 0
    }; 
       
-     function updateCGPA() {
-      if (totalUnits === 0) {
+    function updateCGPA() {
+      const classDisplay = document.getElementById("classDisplay"); 
+
+       if (totalUnits === 0 ) {
         gpaResult.textContent = "0.00"; 
-      } else {
+        classDisplay.textContent = ""; 
+       } else {
         const cgpa = totalPoints / totalUnits; 
         gpaResult.textContent = cgpa.toFixed(2); 
-      }
-     }
+
+        if (cgpa >= 4.50) {
+          classDisplay.textContent = "First Class Honours"; 
+          classDisplay.style.color = "#0f5132"; 
+        } else if (cgpa >= 3.50) {
+          classDisplay.textContent = "Second Class Upper (2: 1)"; 
+          classDisplay.style.color = "#1d4ed8"
+        } else if (cgpa >= 2.40) {
+          classDisplay.textContent = "Second Class Lower (2:2)"; 
+          classDisplay.style.color = "#b45309"; 
+        } else if (cgpa >= 1.50) {
+          classDisplay.textContent = "Third Class"; 
+          classDisplay.style.color = "#c2410c"; 
+        } else {
+           classDisplay.textContent = "Pass / Probation"; 
+          classDisplay.style.color = "#b91c1c"; 
+        }
+       }
+    }
    //4. Listen for button click
    addBtn. addEventListener("click", function () {
      const code = courseCodeInput.value.trim(); 
